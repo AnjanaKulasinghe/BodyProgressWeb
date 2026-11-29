@@ -4,6 +4,8 @@ Modern, responsive marketing website for the Body Progress app - your body trans
 
 **Live Site**: [bodyprogress.koungasolutions.co.nz](https://bodyprogress.koungasolutions.co.nz)
 
+SEO canonical URL policy, GitHub Pages redirect limitations, and regression checks are documented in [SEO.md](SEO.md).
+
 ## Features
 
 - **Modern Design**: Dark-mode first design matching the app's aesthetic
