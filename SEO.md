@@ -33,3 +33,23 @@ python3 scripts/check_seo.py
 ```
 
 The check validates canonical tags, Open Graph URL, internal homepage links, JSON-LD URL consistency if present, sitemap entries, robots.txt, and the web app manifest start URL. It checks repository content, not live HTTP redirects or GitHub Pages settings.
+
+## Deployment and verification (2026-11-30)
+
+The SEO changes are on `main` in commit `d111a9e` (`Add SEO documentation, implement canonical links, and create regression checks for SEO compliance`). `git push origin main` completed with `Everything up-to-date`; the remote branch already contained this commit. Live responses matched the committed files.
+
+Live verification results:
+
+| Check | Result |
+| --- | --- |
+| `https://bodyprogress.koungasolutions.co.nz/` | HTTP 200; exactly one canonical, `https://bodyprogress.koungasolutions.co.nz/`; corrected `og:url` matches. |
+| `/index.html` | HTTP 200, no redirect; exactly one canonical to the root homepage; `og:url` also uses the root. No loop. |
+| `/privacy.html` | HTTP 200; exactly one independent canonical to `https://bodyprogress.koungasolutions.co.nz/privacy.html`. |
+| `/sitemap.xml` | HTTP 200; lists the homepage and privacy page canonical URLs, without section fragments. |
+| `/robots.txt` | HTTP 200; allows crawling and points to the live sitemap. |
+| `http://bodyprogress.koungasolutions.co.nz/` | HTTP 301 to the HTTPS homepage, which returns HTTP 200. |
+| SEO regression check | `python3 scripts/check_seo.py` passed locally. `git diff --check` passed. |
+
+The change did not modify CSS, JavaScript, page content, animation code, or responsive rules. The live pages returned the expected content and successful responses. No browser screenshot or interactive browser session was available for a pixel-level or manual interaction comparison, so the visual/functional regression review is limited to the unchanged presentation/behavior files, link-target checks, and live HTTP checks.
+
+The `/index.html` response intentionally remains HTTP 200 with the root canonical. GitHub Pages in this repository does not provide a safe path-specific permanent redirect configuration; this remains the documented hosting limitation. No redirect infrastructure or JavaScript redirect was added.
